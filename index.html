@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>huburl</title>
+  <meta name="description" content="huburl : liens courts et QR codes, mots de passe à usage unique, pastebin.">
+  <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1030" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hub-stage { display: flex; flex-direction: column; justify-content: center; min-height: 100%; max-width: 920px; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem) 1.25rem calc(3rem + env(safe-area-inset-bottom, 0)); gap: 2.2rem; }
+    .hub-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
+    .hub-card {
+      display: flex; flex-direction: column; gap: 0.6rem; padding: 1.4rem 1.3rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .hub-card:hover { border-color: var(--link); transform: translateY(-2px); }
+    .hub-card:focus-visible { outline: none; box-shadow: var(--focus); }
+    .hub-card .hc-icon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: var(--link-soft); }
+    .hub-card .hc-icon svg { width: 22px; height: 22px; color: var(--link); }
+    .hub-card h2 { font-size: 1.05rem; font-weight: 750; }
+    .hub-card p { color: var(--ink-2); font-size: 0.92rem; line-height: 1.5; }
+    .hub-card .hc-go { margin-top: auto; font-weight: 650; font-size: 0.88rem; color: var(--link); display: inline-flex; align-items: center; gap: 0.3rem; }
+    .hub-foot { text-align: center; color: var(--ink-2); font-size: 0.85rem; }
+    @media (prefers-reduced-motion: reduce) { .hub-card { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="hub-stage">
+    <header style="display:flex;align-items:center;gap:0.6rem;justify-content:center">
+      <img src="icons/logo.svg" alt="" width="40" height="40">
+      <h1 style="font-size:1.6rem">huburl</h1>
+    </header>
+    <p class="intro" style="text-align:center;margin:0 auto;max-width:48ch">Trois outils, un seul projet. Choisissez celui qu’il vous faut.</p>
+
+    <nav class="hub-cards" aria-label="Outils huburl">
+      <a class="hub-card" href="https://huburl.github.io/manage/">
+        <span class="hc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7h7M13 12h7M13 17h7M4 7h.01M4 12h.01M4 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <h2>manage</h2>
+        <p>Liens courts modifiables, QR codes personnalisés et pages de liens.</p>
+        <span class="hc-go">Ouvrir →</span>
+      </a>
+      <a class="hub-card" href="https://huburl.github.io/one/">
+        <span class="hc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a5 5 0 0 1 10 0v3M6 10h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>one</h2>
+        <p>Un mot de passe ou un secret à partager par un lien à usage unique.</p>
+        <span class="hc-go">Ouvrir →</span>
+      </a>
+      <a class="hub-card" href="https://huburl.github.io/paste/">
+        <span class="hc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M9 13h6M9 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h2>paste</h2>
+        <p>Collez et partagez du texte ou du code, avec coloration syntaxique.</p>
+        <span class="hc-go">Ouvrir →</span>
+      </a>
+    </nav>
+
+    <p class="hub-foot">huburl</p>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
